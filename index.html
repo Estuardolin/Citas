@@ -17,7 +17,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid v
 .li{display:grid;grid-template-columns:78px 1fr auto;gap:2px 8px;margin:6px 0}.li span:nth-child(2){overflow-wrap:anywhere}.tt{border-top:1px solid var(--line);padding-top:8px;font-weight:700}
 .sm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.sm b{text-align:center;flex:1}.sm button{flex:none;width:48px;min-height:44px;font-size:24px;line-height:1;padding:0}.sm button:disabled{opacity:.3}
 .di{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.di button{padding:8px 2px;line-height:1.25;font-size:14px}.di b{display:block;font-size:20px}
-.ho{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.ho button{font-weight:600}:disabled{opacity:.35;cursor:default}
+.ho{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.ho button{font-weight:600}.ho .no{opacity:.6;border-style:dashed;padding-block:4px;line-height:1.2}.ho .no s{text-decoration-thickness:2px}.ho .no small{display:block;font-size:12px;font-weight:400}:disabled{opacity:.35;cursor:default}
 label{display:grid;gap:4px;font-size:14px;font-weight:600;margin-bottom:12px}input{width:100%;min-height:48px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.soft{color:var(--soft);font-size:14px;margin:8px 0}.bad{color:var(--bad);font-weight:600}.res{background:var(--card);border-radius:14px;padding:16px}.res p{margin:4px 0}
 .mi{margin-bottom:12px}.mi h2{margin:0 0 6px}.mi .dos{margin-top:12px}.mi .ir{margin-top:0}.sec{width:100%;padding:8px 12px;font-weight:600}.ca{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--oro);border-radius:14px;padding:12px 14px;margin-bottom:22px}.ca p{margin:0}.ca button{flex:none;padding:8px 14px}
@@ -63,7 +63,9 @@ function libres(d){
   if(!d?.ab)return[];const oc=new Set([...d.b,...d.w.filter(k=>!(cam?.fecha===fe&&suyos(cam).includes(k)))]),p=info.paso,o=[],n=gt(),min=fe===iso(n)?n.getUTCHours()*60+n.getUTCMinutes()+info.minH*60:fe===iso(new Date(n.getTime()+864e5))?n.getUTCHours()*60+n.getUTCMinutes()+info.minH*60-1440:0;
   const tapa=(t,l)=>{for(let k=t/5;k<Math.ceil((t+l)/5);k++)if(oc.has(k))return k;return-1};
   const L=bloques()*5,u=L-blo(svs[num-1])*5;let t=Math.ceil(d.a/5)*5;
-  while(t+u+p<=d.z){let k=tapa(t,p);if(k>=0){while(oc.has(k))k++;t=k*5;continue}
+  while(t+u+p<=d.z){let k=tapa(t,p);if(k>=0){let q=k*5;while(oc.has(k))k++;t=k*5;
+      // Las horas tomadas se quedan a la vista, tachadas.
+      for(const i=q;q===i||q+p<=t;q+=p)if(q>=min&&q<d.z)o.push([q,false,true]);continue}
     if(t>=min)o.push([t,tapa(t,L)<0]);t+=Math.ceil(p/5)*5}
   return o}
 function pinta(){
@@ -75,7 +77,7 @@ function pinta(){
   $('nw').hidden=!ca;$('nw').textContent=ca?'Esta semana no hay días abiertos.'+(wk<ultima()?' Toca › para ver la siguiente.':''):'';
   $('di').innerHTML=w.map(f=>{const d=de(f),c=dias[f],x=c&&!c.ab;return`<button data-f="${f}" aria-pressed="${f===fe}" ${!c||x?'disabled':''} aria-label="${largo(f)}${x?', cerrado':c?'':', cargando'}">${f===iso(gt())?'Hoy':DIA[d.getUTCDay()]}<b>${d.getUTCDate()}</b>${!c?'…':x?'Cerrado':MES[d.getUTCMonth()].slice(0,3)}</button>`}).join('');
   $('s-h').hidden=!fe;if(fe){const l=libres(dias[fe]);if(ho!=null&&!l.some(x=>x[0]===ho&&x[1]))ho=null;$('th').textContent='Hora · '+largo(fe);
-    $('ho').innerHTML=l.filter(x=>x[1]).map(([t])=>`<button data-h="${t}" aria-pressed="${t===ho}">${h12(t)}</button>`).join('');$('nh').textContent=l.some(x=>x[1])?'':num>1?`No hay espacio para ${num} citas seguidas este día. Elige otro día o menos personas.`:'No quedan horas para este día. Elige otro.'}
+    $('ho').innerHTML=l.filter(x=>x[1]||x[2]||num===1).map(([t,si,oc])=>!si?`<button class="no" disabled aria-label="${h12(t)}, no disponible"><s>${h12(t)}</s><small>${oc?'Ocupada':'No alcanza'}</small></button>`:`<button data-h="${t}" aria-pressed="${t===ho}">${h12(t)}</button>`).join('');$('nh').textContent=l.some(x=>x[1])?'':num>1?`No hay espacio para ${num} citas seguidas este día. Elige otro día o menos personas.`:'No quedan horas para este día. Elige otro.'}
   $('ok').textContent=boton();$('lt').hidden=!!cam;campos();
   $('fo').hidden=ho==null;if(ho!=null)$('re').innerHTML=resumen();
 }
