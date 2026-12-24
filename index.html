@@ -13,24 +13,31 @@ main{max-width:560px;margin:auto;padding:20px 16px 60px}h2{font-size:20px;margin
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:none;border-radius:12px;min-height:46px}
 :focus-visible{outline:3px solid var(--oro);outline-offset:2px}[aria-pressed=true]{background:var(--oro);color:var(--neg);border-color:var(--oro)}
 .sv{display:grid;gap:8px}.sv button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;padding:12px 14px}.sv b{overflow-wrap:anywhere}.sv small{grid-column:1/-1;font-size:14px;opacity:.8;white-space:pre-line}
+.cu{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.cu button{font-weight:700;font-size:18px}.pe{margin-top:16px}.pe h3{font-size:16px;margin:0 0 8px}.pe+.pe{border-top:1px solid var(--line);padding-top:14px}.qn{border:0;padding:0;margin:0 0 4px}.qn legend{font-weight:700;padding:0;margin-bottom:6px}.hj{display:flex;align-items:center;gap:10px;min-height:44px;margin:-4px 0 8px;font-weight:500;font-size:15px}.hj input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--oro);margin:0}
+.li{display:grid;grid-template-columns:78px 1fr auto;gap:2px 8px;margin:6px 0}.li span:nth-child(2){overflow-wrap:anywhere}.tt{border-top:1px solid var(--line);padding-top:8px;font-weight:700}
+.sm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.sm b{text-align:center;flex:1}.sm button{flex:none;width:48px;min-height:44px;font-size:24px;line-height:1;padding:0}.sm button:disabled{opacity:.3}
 .di{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.di button{padding:8px 2px;line-height:1.25;font-size:14px}.di b{display:block;font-size:20px}
 .ho{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.ho button{font-weight:600}:disabled{opacity:.35;cursor:default}
 label{display:grid;gap:4px;font-size:14px;font-weight:600;margin-bottom:12px}input{width:100%;min-height:48px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.soft{color:var(--soft);font-size:14px;margin:8px 0}.bad{color:var(--bad);font-weight:600}.res{background:var(--card);border-radius:14px;padding:16px}.res p{margin:4px 0}
+.mi{margin-bottom:12px}.mi h2{margin:0 0 6px}.mi .dos{margin-top:12px}.mi .ir{margin-top:0}.sec{width:100%;padding:8px 12px;font-weight:600}.ca{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--oro);border-radius:14px;padding:12px 14px;margin-bottom:22px}.ca p{margin:0}.ca button{flex:none;padding:8px 14px}
 .ir{width:100%;min-height:54px;background:var(--oro);color:var(--neg);border-color:var(--oro);font-weight:700;font-size:17px;margin-top:12px;display:grid;place-items:center;text-decoration:none;border-radius:12px}[hidden]{display:none!important}
 </style></head><body>
 <header><h1>Barber Studio</h1><p>Agenda tu cita</p></header><div class="pole"></div>
 <main>
 <p id="msg" role="status">Cargando horarios…</p>
+<div id="mias" hidden></div>
 <div id="app" hidden>
-<section><h2>Servicio</h2><div class="sv" id="sv"></div></section>
-<section id="s-d" hidden><h2>Día</h2><div class="di" id="di"></div></section>
+<div class="ca" id="ca" hidden><p id="cat"></p><button data-x="dejar">No cambiar</button></div>
+<section><h2 id="tc">¿Para cuántas personas?</h2><div class="cu" id="cu" role="group" aria-labelledby="tc"></div><p class="soft" id="nc" hidden>Las citas van seguidas, una después de otra, con un solo WhatsApp.</p></section>
+<section><h2 id="ts">Servicio</h2><div id="sv"></div></section>
+<section id="s-d" hidden><h2>Día</h2><div class="sm"><button data-w="-1" id="wa1" aria-label="Semana anterior">‹</button><b id="tw" role="status"></b><button data-w="1" id="wa2" aria-label="Semana siguiente">›</button></div><div class="di" id="di"></div><p class="soft" id="nw" hidden></p></section>
 <section id="s-h" hidden><h2 id="th">Hora</h2><div class="ho" id="ho"></div><p class="soft" id="nh" role="status"></p></section>
-<form id="fo" hidden novalidate><h2>Tus datos</h2><div class="dos"><label>Nombre<input id="no" autocomplete="given-name" maxlength="40"></label><label>Apellidos<input id="ap" autocomplete="family-name" maxlength="40"></label></div>
-<label>WhatsApp<input id="te" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
+<form id="fo" hidden novalidate><div id="dt"><h2>Tus datos</h2><div id="qs"></div>
+<label id="lt">Tu WhatsApp<input id="te" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label></div>
 <div class="res" id="re"></div><p class="soft">Usamos tus datos solo para tu cita en Barber Studio.</p><p class="bad" id="er" role="alert"></p><button class="ir" id="ok">Confirmar cita</button></form>
 </div>
-<section id="fin" hidden><h2 tabindex="-1" id="tf">Tu cita está confirmada</h2><div class="res" id="rf"></div><a class="ir" id="wa" target="_blank" rel="noopener">Avisar a la barbería por WhatsApp</a><p class="soft">Si necesitas cambiarla o cancelarla, escríbenos por WhatsApp.</p></section>
+<section id="fin" hidden><h2 tabindex="-1" id="tf">Tu cita está confirmada</h2><div class="res" id="rf"></div><a class="ir" id="wa" target="_blank" rel="noopener">Avisar a la barbería por WhatsApp</a><p class="soft"><span id="nf"></span></p><button class="sec" data-x="ver">Ver mi cita</button></section>
 </main>
 <script type="module">
 const V='https://www.gstatic.com/firebasejs/10.12.2/';
@@ -39,51 +46,124 @@ const DIA=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],DL=['domingo','lunes','m
 // Hora de Guatemala (UTC-6), aunque el teléfono del cliente tenga otra.
 const gt=()=>new Date(Date.now()-216e5),iso=d=>d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate()),de=f=>new Date(f+'T00:00:00Z');
 const h12=m=>(Math.floor(m/60)%12||12)+':'+p2(m%60)+(m<720?' am':' pm'),largo=f=>{const d=de(f);return DL[d.getUTCDay()]+' '+d.getUTCDate()+' de '+MES[d.getUTCMonth()]};
-let F,db,info,sv=null,fe='',ho=null,dias={},busy=false;
+let F,db,info,num=1,svs=[null],quien=[],fe='',ho=null,dias={},busy=false,cam=null,pre='';
+// Las citas agendadas quedan anotadas en este teléfono, para poder cambiarlas o cancelarlas.
+const LS='barberstudio.citas';let mem=[];
+const mias=()=>{try{mem=JSON.parse(localStorage.getItem(LS))||[]}catch{}return mem.filter(c=>c.ps?.length&&ini(c)>Date.now())};
+const guarda=l=>{mem=l;try{localStorage.setItem(LS,JSON.stringify(l))}catch{}};
+const ini=c=>Date.parse(c.fecha+'T00:00:00Z')+(c.ini+360)*6e4,aun=c=>ini(c)-Date.now()>info.minH*36e5;
+const nueva=()=>crypto.randomUUID().replace(/-/g,''),suyos=c=>Array.from({length:Math.ceil(c.dur/5)},(_,i)=>c.ini/5+i);
 const din=n=>(info.moneda||'Q')+' '+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const blo=s=>info.blo[s.nombre],listo=()=>svs.every(Boolean),bloques=()=>svs.reduce((a,s)=>a+blo(s),0),tot=()=>svs.reduce((a,s)=>a+s.precio,0);
+// Hora en que empieza cada persona.
+const turnos=t=>{let k=t;return svs.map(s=>{const h=k;k+=blo(s)*5;return h})};
 const fin=t=>{$('msg').hidden=!t;$('msg').textContent=t||''};
 // Horas en que cabe el servicio elegido.
 function libres(d){
-  if(!d?.ab)return[];const oc=new Set([...d.b,...d.w]),p=info.paso,o=[],n=gt(),min=fe===iso(n)?n.getUTCHours()*60+n.getUTCMinutes()+info.minH*60:fe===iso(new Date(n.getTime()+864e5))?n.getUTCHours()*60+n.getUTCMinutes()+info.minH*60-1440:0;
+  if(!d?.ab)return[];const oc=new Set([...d.b,...d.w.filter(k=>!(cam?.fecha===fe&&suyos(cam).includes(k)))]),p=info.paso,o=[],n=gt(),min=fe===iso(n)?n.getUTCHours()*60+n.getUTCMinutes()+info.minH*60:fe===iso(new Date(n.getTime()+864e5))?n.getUTCHours()*60+n.getUTCMinutes()+info.minH*60-1440:0;
   const tapa=(t,l)=>{for(let k=t/5;k<Math.ceil((t+l)/5);k++)if(oc.has(k))return k;return-1};
-  let t=Math.ceil(d.a/5)*5;
-  while(t+p<=d.z){let k=tapa(t,p);if(k>=0){while(oc.has(k))k++;t=k*5;continue}
-    if(t>=min)o.push([t,tapa(t,sv.dur)<0]);t+=Math.ceil(p/5)*5}
+  const L=bloques()*5,u=L-blo(svs[num-1])*5;let t=Math.ceil(d.a/5)*5;
+  while(t+u+p<=d.z){let k=tapa(t,p);if(k>=0){while(oc.has(k))k++;t=k*5;continue}
+    if(t>=min)o.push([t,tapa(t,L)<0]);t+=Math.ceil(p/5)*5}
   return o}
 function pinta(){
-  $('sv').innerHTML=info.servicios.map((s,i)=>`<button data-s="${i}" aria-pressed="${s===sv}"><b>${esc(s.nombre)}</b><span>${esc(din(s.precio))}</span><small>${esc([s.dur+' min',s.desc].filter(Boolean).join(' · '))}</small></button>`).join('');
-  $('s-d').hidden=!sv;if(!sv)return;
-  const h=gt();$('di').innerHTML=Array.from({length:info.maxD+1},(_,i)=>{const f=iso(new Date(h.getTime()+i*864e5)),d=de(f),c=dias[f];return`<button data-f="${f}" aria-pressed="${f===fe}" ${c&&!c.ab?'disabled':''} aria-label="${largo(f)}${c&&!c.ab?', cerrado':''}">${i?DIA[d.getUTCDay()]:'Hoy'}<b>${d.getUTCDate()}</b>${c&&!c.ab?'Cerrado':MES[d.getUTCMonth()].slice(0,3)}</button>`}).join('');
+  $('cu').innerHTML=[1,2,3,4,5].map(n=>`<button data-c="${n}" aria-pressed="${n===num}" aria-label="${n} ${n===1?'persona':'personas'}">${n}</button>`).join('');$('nc').hidden=num===1;$('ts').textContent=num===1?'Servicio':'Servicio de cada persona';
+  $('sv').innerHTML=svs.map((v,k)=>`<div class="${num>1?'pe':''}">${num>1?`<h3>Persona ${k+1}</h3>`:''}<div class="sv">${info.servicios.map((s,i)=>`<button data-s="${i}" data-k="${k}" aria-pressed="${s===v}"><b>${esc(s.nombre)}</b><span>${esc(din(s.precio))}</span>${num>1?'':`<small>${esc([s.dur+' min',s.desc].filter(Boolean).join(' · '))}</small>`}</button>`).join('')}</div></div>`).join('');
+  $('s-d').hidden=!listo();if(!listo()){$('s-h').hidden=$('fo').hidden=true;return}
+  const w=semana(wk),fd=w.length?w[w.length-1]:'',ca=w.length&&w.every(f=>dias[f]&&!dias[f].ab),d1=de(w[0]),d2=de(fd),m1=MES[d1.getUTCMonth()],m2=MES[d2.getUTCMonth()];
+  $('tw').textContent=w.length===1?`${d1.getUTCDate()} de ${m1}`:m1===m2?`${d1.getUTCDate()} al ${d2.getUTCDate()} de ${m1}`:`${d1.getUTCDate()} de ${m1} al ${d2.getUTCDate()} de ${m2}`;$('wa1').disabled=wk===0;$('wa2').disabled=wk>=ultima();
+  $('nw').hidden=!ca;$('nw').textContent=ca?'Esta semana no hay días abiertos.'+(wk<ultima()?' Toca › para ver la siguiente.':''):'';
+  $('di').innerHTML=w.map(f=>{const d=de(f),c=dias[f],x=c&&!c.ab;return`<button data-f="${f}" aria-pressed="${f===fe}" ${!c||x?'disabled':''} aria-label="${largo(f)}${x?', cerrado':c?'':', cargando'}">${f===iso(gt())?'Hoy':DIA[d.getUTCDay()]}<b>${d.getUTCDate()}</b>${!c?'…':x?'Cerrado':MES[d.getUTCMonth()].slice(0,3)}</button>`}).join('');
   $('s-h').hidden=!fe;if(fe){const l=libres(dias[fe]);if(ho!=null&&!l.some(x=>x[0]===ho&&x[1]))ho=null;$('th').textContent='Hora · '+largo(fe);
-    $('ho').innerHTML=l.filter(x=>x[1]).map(([t])=>`<button data-h="${t}" aria-pressed="${t===ho}">${h12(t)}</button>`).join('');$('nh').textContent=l.some(x=>x[1])?'':'No quedan horas para este día. Elige otro.'}
+    $('ho').innerHTML=l.filter(x=>x[1]).map(([t])=>`<button data-h="${t}" aria-pressed="${t===ho}">${h12(t)}</button>`).join('');$('nh').textContent=l.some(x=>x[1])?'':num>1?`No hay espacio para ${num} citas seguidas este día. Elige otro día o menos personas.`:'No quedan horas para este día. Elige otro.'}
+  $('ok').textContent=boton();$('lt').hidden=!!cam;campos();
   $('fo').hidden=ho==null;if(ho!=null)$('re').innerHTML=resumen();
 }
-const resumen=()=>`<p><b>${esc(sv.nombre)}</b> · ${esc(din(sv.precio))}</p><p>${esc(largo(fe))} a las ${h12(ho)}</p>`;
+const boton=()=>cam?(num>1?'Cambiar mis citas':'Cambiar mi cita'):num>1?`Confirmar ${num} citas`:'Confirmar cita';
+// Un nombre por persona; se conserva lo ya escrito al cambiar la cantidad.
+function campos(){if($('qs').children.length===num)return;
+  $('qs').innerHTML=Array.from({length:num},(_,i)=>`<fieldset class="qn">${num>1?`<legend>Persona ${i+1}${i?'':' (quien agenda)'}</legend>`:''}<div class="dos"><label>Nombre<input id="no${i}" data-q="${i}" ${i?'autocomplete="off"':'autocomplete="given-name"'} maxlength="40" value="${esc(quien[i]?.n||'')}"></label><label>Apellidos<input id="ap${i}" data-q="${i}" ${i?'autocomplete="off"':'autocomplete="family-name"'} maxlength="40" value="${esc(quien[i]?.a||'')}"></label></div>${num===1||i?`<label class="hj"><input type="checkbox" id="hi${i}" data-q="${i}" ${quien[i]?.h?'checked':''}>${num===1?'La cita es para mi hijo':'Es mi hijo y no tiene WhatsApp'}</label>`:''}</fieldset>`).join('')}
+const lim=x=>String(x||'').trim().replace(/\s+/g,' ');
+$('qs').addEventListener('input',e=>{const i=e.target.dataset.q;if(i==null)return;toma(i);if(ho!=null)$('re').innerHTML=resumen()});
+const toma=i=>{quien[i]={n:$('no'+i).value,a:$('ap'+i).value,h:!!$('hi'+i)?.checked}};
+const personas=()=>{const h=turnos(ho);return svs.map((s,i)=>({n:lim(quien[i]?.n),a:lim(quien[i]?.a),s:s.nombre,pr:s.precio,h:h[i],hj:!!quien[i]?.h&&(num===1||i>0)}))};
+const lista=(ps,f)=>`<p><b>${esc(largo(f))}</b></p>`+ps.map((p,i)=>`<div class="li"><span>${h12(p.h)}</span><span><b>${esc(lim(p.n+' '+p.a)||'Persona '+(i+1))}</b><br>${esc(p.s)}</span><span>${esc(din(p.pr))}</span></div>`).join('')+(ps.length>1?`<p class="li tt"><span>Total</span><span></span><span>${esc(din(ps.reduce((a,p)=>a+p.pr,0)))}</span></p>`:'');
+const texto=c=>c.ps.length===1?`Nombre: ${c.nombre} ${c.ape}\nServicio: ${c.ps[0].s}\nDía: ${largo(c.fecha)}\nHora: ${h12(c.ini)}`:`Día: ${largo(c.fecha)}\n`+c.ps.map(p=>`${h12(p.h)}: ${p.n} ${p.a}, ${p.s}`).join('\n');
+const resumen=()=>lista(personas(),fe);
 async function lee(f){const s=await F.getDoc(F.doc(db,'ocupado',f));dias[f]=s.exists()?s.data():{ab:false,b:[],w:[]};return dias[f]}
-async function carga(){const h=gt();await Promise.all(Array.from({length:info.maxD+1},(_,i)=>lee(iso(new Date(h.getTime()+i*864e5)))))}
+// Semanas de lunes a domingo, desde hoy hasta el último día en que se puede agendar.
+let wk=0;
+const mas=(f,n)=>iso(new Date(de(f).getTime()+n*864e5)),lunes=()=>{const f=iso(gt());return mas(f,-((de(f).getUTCDay()+6)%7))},tope=()=>mas(iso(gt()),info.maxD);
+const semDe=f=>Math.floor((de(f)-de(lunes()))/6048e5),ultima=()=>semDe(tope());
+const semana=i=>Array.from({length:7},(_,k)=>mas(lunes(),i*7+k)).filter(f=>f>=iso(gt())&&f<=tope());
+const trae=i=>Promise.all(semana(i).filter(f=>!dias[f]).map(lee));
+// Empieza en la primera semana donde todavía se puede agendar.
+async function carga(){for(let i=0;i<=ultima();i++){await trae(i);if(semana(i).some(f=>{const d=dias[f];return d.ab&&de(f).getTime()+(d.z+360)*6e4>Date.now()+info.minH*36e5})){wk=i;return}}wk=0}
+async function va(i){wk=i;fe='';ho=null;pinta();try{await trae(i);if(wk===i)pinta()}catch{if(wk===i){$('nw').hidden=false;$('nw').textContent='No se pudo cargar esta semana. Revisa tu internet y vuelve a tocar la flecha.'}}}
+// Citas de este teléfono que siguen apartadas.
+function verMias(){
+  const l=mias();$('mias').hidden=!l.length;$('app').hidden=!!l.length||!info.activo;$('fin').hidden=true;
+  if(!l.length)return info.activo?pinta():cerrada();
+  fin('');$('mias').innerHTML=l.map(c=>`<section class="res mi"><h2>${c.ps.length>1?`Tus ${c.ps.length} citas`:'Tu cita'}</h2>${lista(c.ps,c.fecha)}`
+    +(c.movida?`<p class="soft">La barbería cambió o quitó esta cita. Escríbenos por WhatsApp para confirmar tu hora.</p>${wa(`Hola Barber Studio, quiero confirmar mi cita.\nNombre: ${c.nombre} ${c.ape}`)}`
+    :!aun(c)?`<p class="soft">Ya falta poco para tu cita. Si no puedes venir, escríbenos por WhatsApp.</p>${wa(`Hola Barber Studio, sobre mi cita de hoy.\nNombre: ${c.nombre} ${c.ape}`)}`
+    :pre===c.id?`<p class="bad" role="alert">${c.ps.length>1?`¿Cancelar las ${c.ps.length} citas?`:'¿Cancelar esta cita?'}</p><div class="dos"><button class="ir" data-x="si" data-id="${c.id}">Sí, cancelar</button><button data-x="no">No</button></div>`
+    :`<div class="dos">${info.activo?`<button data-x="cambiar" data-id="${c.id}">Cambiar</button>`:''}<button data-x="cancelar" data-id="${c.id}">${c.ps.length>1?'Cancelar todas':'Cancelar cita'}</button></div>${info.activo&&c.ps.length>1?'<p class="soft">Para quitar o agregar a alguien, toca Cambiar.</p>':''}`)
+    +'</section>').join('')+`<p class="bad" id="em" role="alert"></p>`+(info.activo?'<button class="sec" data-x="otra">Agendar con otro número</button>':'')}
+const wa=t=>info.wa?`<a class="ir" target="_blank" rel="noopener" href="https://wa.me/${info.wa}?text=${encodeURIComponent(t)}">Escribir por WhatsApp</a>`:'';
+const cerrada=()=>fin('Por ahora no estamos recibiendo citas en línea.'+(info?.wa?' Escríbenos por WhatsApp al +'+info.wa+'.':''));
+async function revisa(){const l=mias();await Promise.all(l.map(async c=>{const d=dias[c.fecha]||await lee(c.fecha);c.movida=!d.wi?.includes(c.id)}));guarda(l)}
+function abre(c){cam=c;if(c&&semDe(c.fecha)<=ultima()&&semDe(c.fecha)>=0){wk=semDe(c.fecha);trae(wk).then(()=>{if(cam===c)pinta()}).catch(()=>{})}fe='';ho=null;num=c?c.ps.length:1;svs=c?c.ps.map(p=>info.servicios.find(s=>s.nombre===p.s)||null):[null];quien=c?c.ps.map(p=>({n:p.n,a:p.a,h:p.hj})):[];$('qs').innerHTML='';$('mias').hidden=true;$('fin').hidden=true;$('app').hidden=false;$('er').textContent='';
+  $('ca').hidden=!c;if(c)$('cat').textContent=`Estás cambiando ${c.ps.length>1?'tus citas':'tu cita'} del ${largo(c.fecha)} a las ${h12(c.ini)}. No se pierde${c.ps.length>1?'n':''} hasta que confirmes.`;else $('te').value='';pinta();scrollTo(0,0)}
+// Quita la cita vieja de su día. Devuelve lo que queda apartado.
+const sin=(d,c)=>({w:d.w.filter(k=>!suyos(c).includes(k)),wi:d.wi.filter(i=>i!==c.id),x:[...(d.x||[]),c.id]});
+const baja=(tx,c,a)=>tx.set(F.doc(db,'bajas',c.id),{k:c.k,a,estado:'nueva',creado:F.serverTimestamp()});
+async function cancela(c){
+  busy=true;$('em').textContent='Cancelando…';const ro=F.doc(db,'ocupado',c.fecha);let mal='';
+  try{await F.runTransaction(db,async tx=>{const d=(await tx.get(ro)).data();if(!d?.wi?.includes(c.id))throw{movida:1};tx.update(ro,sin(d,c));baja(tx,c,'')});
+    guarda(mias().filter(x=>x.id!==c.id));pre='';try{await lee(c.fecha)}catch{}
+    $('mias').hidden=true;$('app').hidden=true;$('fin').hidden=false;$('tf').textContent=c.ps.length>1?'Tus citas quedaron canceladas':'Tu cita quedó cancelada';$('rf').innerHTML=lista(c.ps,c.fecha);$('nf').textContent='';$('fin').querySelector('[data-x]').textContent='Agendar otra cita';avisa(c.ps.length>1?`cancelé mis ${c.ps.length} citas en línea`:'cancelé mi cita en línea',c);scrollTo(0,0);$('tf').focus()
+  }catch(x){pre='';if(x?.movida){c.movida=1;guarda(mias().map(o=>o.id===c.id?c:o))}else mal='No se pudo cancelar. Revisa tu internet e inténtalo otra vez.';verMias();$('em').textContent=mal}
+  busy=false}
+function avisa(que,c){$('wa').hidden=!info.wa;$('wa').href='https://wa.me/'+info.wa+'?text='+encodeURIComponent(`Hola Barber Studio, ${que}.\n`+texto(c))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b||busy)return;const x=b.dataset.x,c=mias().find(c=>c.id===b.dataset.id);
+  if(x==='cancelar'){pre=c.id;verMias()}else if(x==='no'){pre='';verMias()}else if(x==='si')cancela(c);else if(x==='cambiar')abre(c);else if(x==='otra')abre(null);
+  else if(x==='dejar'||x==='ver'){cam=null;num=1;svs=[null];quien=[];$('qs').innerHTML='';fe='';ho=null;$('ca').hidden=true;verMias();scrollTo(0,0)}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||busy)return;
-  if(b.dataset.s){sv=info.servicios[b.dataset.s];pinta();if(!fe)$('s-d').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  if(b.dataset.c){num=+b.dataset.c;svs=Array.from({length:num},(_,i)=>svs[i]||svs[0]||null);pinta()}
+  else if(b.dataset.s){const s=info.servicios[b.dataset.s],k=+b.dataset.k;svs[k]=s;if(!k)svs=svs.map(v=>v||s);pinta();if(!fe&&num===1)$('s-d').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  else if(b.dataset.w){const i=wk+Number(b.dataset.w);if(i>=0&&i<=ultima())await va(i)}
   else if(b.dataset.f){fe=b.dataset.f;ho=null;pinta();$('s-h').scrollIntoView({behavior:'smooth',block:'nearest'});try{await lee(fe);pinta()}catch{}}
   else if(b.dataset.h){ho=+b.dataset.h;$('er').textContent='';pinta();$('fo').scrollIntoView({behavior:'smooth',block:'nearest'})}});
 $('fo').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const er=t=>{$('er').textContent=t};
-  const nombre=$('no').value.trim().replace(/\s+/g,' '),ape=$('ap').value.trim().replace(/\s+/g,' '),tel=$('te').value.replace(/\D/g,'');
-  if(!nombre)return er('Escribe tu nombre.');if(!ape)return er('Escribe tus apellidos.');if(!/^\d{8,15}$/.test(tel))return er('Revisa tu WhatsApp: debe tener al menos 8 dígitos.');
+  for(let i=0;i<num;i++)toma(i);
+  const v=cam,ps=personas(),{n:nombre,a:ape}=ps[0],tel=v?v.tel:$('te').value.replace(/\D/g,'').replace(/^502(?=\d{8}$)/,''),de=i=>num>1?` de la persona ${i+1}`:'';
+  for(const[i,p]of ps.entries()){if(!p.n)return er(num>1?`Escribe el nombre${de(i)}.`:p.hj?'Escribe el nombre de tu hijo.':'Escribe tu nombre.');if(!p.a)return er(num>1?`Escribe los apellidos${de(i)}.`:p.hj?'Escribe sus apellidos.':'Escribe tus apellidos.');
+    if(ps.slice(0,i).some(o=>(o.n+' '+o.a).toLowerCase()===(p.n+' '+p.a).toLowerCase()))return er(`La persona ${i+1} tiene el mismo nombre que otra. Escribe el nombre de cada quien.`)}
+  if(!/^\d{8,15}$/.test(tel))return er('Revisa tu WhatsApp: debe tener al menos 8 dígitos.');
   busy=true;$('ok').disabled=true;$('ok').textContent='Confirmando…';er('');
-  const id=crypto.randomUUID().replace(/-/g,''),n=Math.ceil(sv.dur/5),bl=Array.from({length:n},(_,i)=>ho/5+i),ro=F.doc(db,'ocupado',fe),rr=F.doc(db,'reservas',id);
+  const id=nueva(),k=nueva(),n=bloques(),bl=Array.from({length:n},(_,i)=>ho/5+i),ro=F.doc(db,'ocupado',fe),rr=F.doc(db,'reservas',id);
   try{
-    await F.runTransaction(db,async tx=>{const s=await tx.get(ro),d=s.data();if(!d?.ab||bl.some(k=>d.b.includes(k)||d.w.includes(k)))throw{ocupada:1};
-      tx.set(rr,{nombre,ape,tel,servicio:sv.nombre,fecha:fe,ini:ho,dur:sv.dur,b:bl,estado:'nueva',creado:F.serverTimestamp()});
-      tx.update(ro,{w:[...d.w,...bl],wi:[...d.wi,id]})});
-    $('app').hidden=true;$('fin').hidden=false;$('rf').innerHTML=resumen()+`<p>${esc(nombre+' '+ape)}</p>`;
-    $('wa').hidden=!info.wa;$('wa').href='https://wa.me/'+info.wa+'?text='+encodeURIComponent(`Hola Barber Studio, agendé una cita en línea.\nNombre: ${nombre} ${ape}\nServicio: ${sv.nombre}\nDía: ${largo(fe)}\nHora: ${h12(ho)}`);
+    const cita={id,k,nombre,ape,tel,fecha:fe,ini:ho,dur:n*5,ps};
+    await F.runTransaction(db,async tx=>{const d=(await tx.get(ro)).data(),igual=v?.fecha===fe,rv=v&&!igual&&F.doc(db,'ocupado',v.fecha),dv=rv?(await tx.get(rv)).data():d;
+      if(v&&!dv?.wi?.includes(v.id))throw{movida:1};
+      const q=igual?sin(d,v):{w:d?.w||[],wi:d?.wi||[]};if(!d?.ab||bl.some(k=>d.b.includes(k)||q.w.includes(k)))throw{ocupada:1};
+      tx.set(rr,{nombre,ape,tel,servicio:ps[0].s,fecha:fe,ini:ho,dur:n*5,b:bl,estado:'nueva',creado:F.serverTimestamp(),k,h:ps[0].hj,p:ps.slice(1).map(p=>({n:p.n,a:p.a,s:p.s,h:p.hj}))});
+      tx.set(F.doc(db,'turnos',tel),{id,hasta:new Date(ini(cita))});
+      if(v)baja(tx,v,id);if(rv)tx.update(rv,sin(dv,v));
+      tx.update(ro,{...q,w:[...q.w,...bl],wi:[...q.wi,id]})});
+    guarda([...mias().filter(c=>c.id!==v?.id),cita]);const res=resumen();try{await lee(fe);if(v)await lee(v.fecha)}catch{}
+    $('app').hidden=true;$('fin').hidden=false;$('tf').textContent=num>1?(v?'Tus citas quedaron cambiadas':`Tus ${num} citas están confirmadas`):v?'Tu cita quedó cambiada':'Tu cita está confirmada';$('rf').innerHTML=res;
+    $('nf').textContent=(num>1?'Para cambiarlas o cancelarlas':'Para cambiarla o cancelarla')+', abre esta misma página en este teléfono.';$('fin').querySelector('[data-x]').textContent=num>1?'Ver mis citas':'Ver mi cita';
+    avisa(num>1?(v?'cambié mis citas en línea':`agendé ${num} citas en línea`):v?'cambié mi cita en línea':'agendé una cita en línea',cita);cam=null;$('ca').hidden=true;
     scrollTo(0,0);$('tf').focus()
-  }catch(x){try{await lee(fe)}catch{}const l=libres(dias[fe]).some(x=>x[0]===ho&&x[1]);er(x?.ocupada||!l?'Esa hora se acaba de ocupar. Elige otra.':'No se pudo confirmar. Revisa tu internet e inténtalo otra vez.');if(!l){const t=$('er').textContent;pinta();$('nh').textContent=t}}
-  busy=false;$('ok').disabled=false;$('ok').textContent='Confirmar cita'});
+  }catch(x){try{await lee(fe)}catch{}const l=libres(dias[fe]).some(x=>x[0]===ho&&x[1]);er(x?.movida?'La barbería ya movió esta cita. Escríbenos por WhatsApp.':l&&x?.code==='permission-denied'?'Ese WhatsApp ya tiene una cita pendiente. Puedes cambiarla o cancelarla desde el teléfono donde la agendaste, o escríbenos.':x?.ocupada||!l?'Esa hora se acaba de ocupar. Elige otra.':'No se pudo confirmar. Revisa tu internet e inténtalo otra vez.');if(!l){const t=$('er').textContent;pinta();$('nh').textContent=t}}
+  busy=false;$('ok').disabled=false;$('ok').textContent=boton()});
 try{
   const[A,B]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-firestore-lite.js')]);F=B;
   db=F.getFirestore(A.initializeApp({apiKey:'AIzaSyAuPnz_t2cfhtYnUlD3eQmewj_o3KM_pxQ',authDomain:'barber-studio-709d2.firebaseapp.com',projectId:'barber-studio-709d2',appId:'1:48807205239:web:80c5c7a1a380cd4df0e972'}));
   const s=await F.getDoc(F.doc(db,'publico','info'));info=s.data();
-  if(!info?.activo||!info.servicios?.length)fin('Por ahora no estamos recibiendo citas en línea.'+(info?.wa?' Escríbenos por WhatsApp al +'+info.wa+'.':''));
-  else{await carga();fin('');$('app').hidden=false;pinta()}
+  if(!info)cerrada();else{if(!info.servicios?.length)info.activo=false;
+    if(info.activo)await carga();await revisa();fin('');verMias()}
 }catch(e){fin('No se pudieron cargar los horarios. Revisa tu internet y vuelve a abrir la página.')}
 </script></body></html>
