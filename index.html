@@ -49,7 +49,7 @@ main h2,main h3,main p,main label,main legend,.sm b{text-shadow:0 0 3px #0f0d09,
 .cum{display:flex;align-items:center;gap:10px;min-height:46px;margin-bottom:20px;padding:6px 12px;border:1px solid #d4af3766;border-radius:12px;background:var(--card);font-size:15px;line-height:1.3}.cum span{flex:1}.cum b{color:var(--oro)}.cum svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--oro);stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}.lla{fill:#f1d778;transform-origin:12px 7px;animation:vela 1.8s ease-in-out infinite}.cum.hoy{border-color:var(--oro);background:#2b230d}#cuv{flex:none;min-height:44px;padding:4px 12px;border-color:var(--oro);color:var(--oro);font-size:14px;font-weight:600}
 .cb{margin-bottom:12px}.cbb{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:6px 12px;font-size:14px;font-weight:600;text-align:left}.cbb span{flex:1}.cbb small{color:var(--soft);font-size:13px;font-weight:400}.cbb b{color:var(--oro);font-size:15px}.cbb::after{content:"▾";color:var(--oro)}.cbb[aria-expanded=true]{border-color:var(--oro)}.cbb[aria-expanded=true]::after{content:"▴"}
 .cbl{display:grid;grid-template-columns:1fr 88px;gap:8px;margin-top:8px;animation:cae .2s ease-out}.cbx{position:relative;height:176px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px}.cbx button{display:block;width:100%;min-height:44px;padding:4px 14px;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;font-size:15px}.cbx button:last-child{border-bottom:0}.cbx [aria-pressed=true]{font-weight:700}.cbq{grid-column:1/-1;min-height:44px;font-size:14px;color:var(--soft)}
-.cuD:not([aria-pressed=true]){border-color:var(--oro);color:var(--oro)}.cuo{color:var(--oro);font-size:14px}#ins{margin-top:26px}@keyframes vela{50%{transform:scale(.8,1.15) rotate(5deg)}}
+.cuD:not([aria-pressed=true]){border-color:var(--oro);color:var(--oro)}.cuo{color:var(--oro);font-size:14px}#ins{margin-top:26px}#insx{margin:8px 0 0;padding:12px 14px 12px 34px;border:1px solid var(--line);border-radius:12px;background:#14120e;font-size:15px;line-height:1.45}#insx li+li{margin-top:6px}#insx b{color:var(--oro)}#insx li::marker{color:var(--oro);font-weight:700}@keyframes vela{50%{transform:scale(.8,1.15) rotate(5deg)}}
 /* Estado, cuenta regresiva y temporada. */
 header{position:relative}header>:not(#tem){position:relative}#tem{position:absolute;inset:0 0 auto;margin:auto;max-width:560px;pointer-events:none}#tem svg{display:block;width:100%;animation:baja .7s ease-out}#tms{color:var(--oro)}#tms::after{content:" · "}#tms.lg{display:block}#tms.lg::after{content:none}
 #est{min-height:21px;margin-top:4px;font-size:14px;letter-spacing:0}#est:not(:empty)::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#ef5350;vertical-align:1px;animation:later 2.4s ease-out infinite}#est.on{color:var(--ink)}#est.on::before{background:#6fcf7f;animation:late 2.4s ease-out infinite}
@@ -86,7 +86,7 @@ main{overflow-x:clip}.oc{position:absolute;width:1px;height:1px;overflow:hidden;
 <div class="res" id="re"></div><p class="soft">Usamos tus datos solo para tu cita en Barber Studio. Se guardan en este teléfono para la próxima vez.</p><p class="bad" id="er" role="alert"></p><button class="ir" id="ok">Confirmar cita</button></form>
 </div>
 <section id="fin" hidden><div class="cf"><h2 tabindex="-1" id="tf">Tu cita quedó cancelada</h2></div><div id="rf"></div><a class="ir" id="wa" target="_blank" rel="noopener">Avisar a la barbería por WhatsApp</a><button class="sec" data-x="ver">Agendar otra cita</button></section>
-<div id="ins" hidden><button class="sec" data-x="ins">Poner Barber Studio en mi pantalla</button><p class="soft" id="insx" hidden>En Safari toca <b>Compartir</b> y luego <b>Agregar a inicio</b>. Las citas que ya agendaste se siguen viendo aquí, en Safari.</p></div>
+<div id="ins" hidden><button class="cbb" data-x="ins" aria-expanded="false" aria-controls="insx"><span>Poner Barber Studio en mi pantalla</span></button><ol id="insx" hidden></ol></div>
 </main>
 <script type="module">
 // Ubicación de la barbería en Google Maps. Vacío = no se enseña el botón.
@@ -186,10 +186,18 @@ function adorna(f){
   const D=COLG[x[3]],mece=/flo|glo|bar|pic|gua/.test(x[3]),P=[...Array(12)].map((_,i)=>{const t=(i%6+.5)/6;return[(i<6?0:180)+180*t,2+84*t*(1-t)]});
   const rayo=(x,y,r,c,t)=>`<g transform="translate(${x} ${y})"><g class="fg" style="animation-delay:${t}s" stroke="${c}" stroke-width="2" stroke-linecap="round">${[...Array(12)].map((_,i)=>`<path d="M0 ${-r*.45}V${-(i%2?r*.75:r)}" transform="rotate(${i*30})"/>`).join('')}</g></g>`;
   $('tem').innerHTML=`<svg viewBox="0 0 360 130">${D?`<path fill="none" stroke="#d4af3799" stroke-width="1.500" d="M0 2Q90 44 180 2 270 44 360 2"/>`+P.map(([x,y],i)=>i===5||i===6?'':`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((i%6)-2.5)*-5})"><g${mece?` class="me2" style="animation-delay:${-(i%5)*.7}s"`:''}>${D(i)}</g></g>`).join(''):rayo(62,58,34,'#f5c542',0)+rayo(300,46,28,'#e5484d',-1.6)+rayo(108,26,16,'#3fae6a',-3)+rayo(268,98,17,'#3b9ee0',-2.3)+rayo(28,104,15,'#e56aa5',-3.8)+rayo(336,92,14,'#f5c542',-.8)}${x[3]==='gua'?bandera(30,46,'a')+bandera(244,46,'b'):''}</svg>`}
-// Poner la página en la pantalla del teléfono: Android lo ofrece solo; en iPhone se explica cómo.
-let pide=null;const puesta=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();pide=e;if(!puesta)$('ins').hidden=false});addEventListener('appinstalled',()=>{$('ins').hidden=true});
-if(!puesta&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&/Safari/.test(navigator.userAgent)&&!/CriOS|FxiOS|FBAN|FBAV|Instagram|WhatsApp/.test(navigator.userAgent))$('ins').hidden=false;
+// Acceso directo en la pantalla: abre la página en Chrome o Safari, sin instalar una app. Los navegadores no dejan crearlo con un botón, así que se enseñan los pasos.
+{const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u),and=/Android/.test(u),dentro=/FBAN|FBAV|Instagram|WhatsApp|; wv\)/.test(u)||ios&&!/Safari/.test(u);
+  const P=dentro?[`Toca los tres puntos y elige <b>Abrir en ${ios?'Safari':'Chrome'}</b>.`,'Ahí vuelve a tocar este botón.']:ios?['Toca <b>Compartir</b>, el cuadrito con la flecha hacia arriba.','Elige <b>Agregar a inicio</b>.','Si te da la opción de abrirla <b>como app</b>, apágala.','Toca <b>Agregar</b>.']:['Toca los <b>tres puntos</b> del navegador.','Elige <b>Agregar a pantalla principal</b> (o «de inicio»).','Si te pregunta, elige <b>Crear acceso directo</b>, no «Instalar».','Toca <b>Agregar</b>.'];
+  $('insx').innerHTML=P.map(t=>`<li>${t}</li>`).join('');$('ins').hidden=!(ios||and)||matchMedia('(display-mode:standalone)').matches||!!navigator.standalone}
+// Si el teléfono tiene guardada una versión vieja de la página, trae la nueva y recarga. Nunca a media cita.
+let vista0=0;
+async function alDia(){
+  if(!/^https?:/.test(location.protocol)||Date.now()-vista0<3e5)return;vista0=Date.now();
+  try{const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'}),n=Date.parse(r.headers.get('last-modified')),v=Date.parse(document.lastModified);
+    if(!r.ok||!(n-v>2e3)||sessionStorage.getItem('barberstudio.v')===String(n)||busy||svs.some(Boolean)||$('no0')?.value)return;
+    sessionStorage.setItem('barberstudio.v',n);await fetch(location.href,{cache:'reload'});if(!busy&&!svs.some(Boolean))location.reload()}catch{}}
+alDia();document.addEventListener('visibilitychange',()=>{if(!document.hidden)alDia()});
 const fin=t=>{$('esq')?.remove();$('msg').className='';$('msg').hidden=!t;$('msg').textContent=t||''};
 // Horas en que cabe el servicio elegido.
 function libres(d){
@@ -330,7 +338,7 @@ async function cancela(c){
 function avisa(que,c){$('wa').hidden=!info.wa;$('wa').href='https://wa.me/'+info.wa+'?text='+encodeURIComponent(`Hola Barber Studio, ${que}.\n`+texto(c))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b||busy)return;const x=b.dataset.x,c=mias().find(c=>c.id===b.dataset.id);
   if(x==='cancelar'){pre=c.id;verMias()}else if(x==='no'){pre='';verMias()}else if(x==='si')cancela(c);else if(x==='cambiar')abre(c);else if(x==='otra')abre(null);else if(x==='quitar'){guarda(mias().filter(o=>o.id!==c?.id));verMias()}else if(x==='quitart'){guarda(mias().filter(o=>!o.movida));verMias()}else if(x==='ult')siempre();else if(x==='dat'){rapido=false;pinta();$('no0')?.focus()}else if(x==='cuver'){const f=cuProx();(async()=>{wk=semDe(f);fe='';ho=null;try{await trae(wk)}catch{return}if(!dias[f]?.ab){pinta();return}fe=f;pinta();(listo()?$('s-h'):$('ts')).scrollIntoView({behavior:'smooth',block:listo()?'nearest':'start'})})()}
-  else if(x==='ins'){if(pide){pide.prompt();pide.userChoice.finally(()=>{pide=null;$('ins').hidden=true})}else $('insx').hidden=!$('insx').hidden}
+  else if(x==='ins'){const o=$('insx').hidden;$('insx').hidden=!o;b.setAttribute('aria-expanded',o);if(o)$('insx').scrollIntoView({behavior:'smooth',block:'nearest'})}
   else if(x==='nosoy'){pon1(CU,'');pon1(ULT,'');cuA='';rapido=false;try{localStorage.removeItem(YO)}catch{}quien=[];$('te').value='';$('qs').innerHTML='';saluda(false);pinta()}
   else if(x==='dejar'||x==='ver'){cam=null;num=1;svs=[null];llena();$('qs').innerHTML='';fe='';ho=null;$('ca').hidden=true;verMias();scrollTo(0,0)}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||busy)return;
